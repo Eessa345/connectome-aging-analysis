@@ -14,8 +14,8 @@ An exploratory extension compared within-network functional connectivity across 
 
 This project uses preprocessed resting-state fMRI data from the Leipzig Mind-Brain-Body (LEMON) dataset.
 
-- Younger adults: 151
-- Older adults: 68
+- Younger adults (20–40 years): 151
+- Older adults (55–80 years): 68
 - Total participants analyzed: 219
 - Brain regions: 100
 
@@ -38,19 +38,61 @@ The original datasets are not included in this repository. They can be obtained 
 
 ## Reproducing the Analysis
 
-Install Python and the dependencies listed in `requirements.txt` using:
+The analysis was performed using Python 3.9.6.
 
-`python -m pip install -r requirements.txt`
+Install the required dependencies:
 
-Download the required neuroimaging and demographic datasets from the official competition materials and place them in the project directory.
+```bash
+python -m pip install -r requirements.txt
+```
 
-Run the tutorial scripts in numerical order, followed by the extended statistical analysis and research extension.
+Download the following files from the official competition data repository:
+
+https://tinyurl.com/Connectome2026-27Repository
+
+Place both files in the repository root:
+
+- `schaefer100_timeseries_long.csv`
+- `META_File_IDs_Age_Gender_Education_Drug_Smoke_SKID_LEMON.csv`
+
+Run the following commands from the repository root:
+
+```bash
+python tutorial1.py
+python analysis.py
+python tutorial2.py
+python tutorial4.py
+python tutorial4_extended.py
+python research_extension.py
+```
+
+Tutorial 1 produces a standalone time series visualization.
+
+The initial Default Mode Network analysis is performed by `analysis.py`.
+
+Tutorial 2 generates the following intermediate files in the `results/` directory:
+
+- `subject_fc_stack.npy`
+- `subject_ids.npy`
+- `region_names.npy`
+- `mean_fc.npy`
+
+Tutorial 4 generates `results/tutorial4_summary.csv`, which is required by the extended statistical analysis.
+
+Participant-level intermediate files are kept locally and are not included in the public repository.
+
+An internet connection may be required to retrieve the Schaefer atlas.
 
 ## Main Findings
 
 The initial analysis found no statistically significant difference in Default Mode Network connectivity between younger and older adults (p = 0.7399).
 
-The exploratory analysis identified significant differences in five of the seven brain networks following false discovery rate correction.
+The exploratory analysis identified significant differences in five of the seven brain networks following Benjamini-Hochberg false discovery rate correction.
+
+Older adults showed higher mean within-network connectivity in the Somatomotor, Dorsal Attention, Ventral Attention and Frontoparietal networks, and lower connectivity in the Limbic network.
+
+No statistically significant differences were found in the Visual or Default Mode networks.
+
+The initial analysis used mean raw Pearson correlations, while the seven-network extension used mean Fisher-transformed correlations from the Nilearn connectivity analysis.
 
 These findings represent associations between age group and functional connectivity and do not establish causation.
-
