@@ -21,3 +21,4 @@ __pycache__/
 
 # macOS system files
 .DS_Store
+results/tutorial2_loaded_fc.png
